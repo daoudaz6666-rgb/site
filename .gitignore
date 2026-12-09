@@ -2,7 +2,7 @@
 images/a-ne-pas-publier/
 
 # Réglages personnels de Claude Code
-.claude/settings.local.json
+.claude/
 
 # Fichiers système
 Thumbs.db
