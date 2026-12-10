@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — ONE OFF SNEAKER</title>
+<meta name="description" content="Contactez ONE OFF SNEAKER sur WhatsApp, TikTok ou Snapchat. Livraison rapide, paiement à la livraison.">
+<link rel="icon" type="image/png" href="images/boutique/logo-one-off.png">
+<meta name="theme-color" content="#121110">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Accueil</a> / Contact</div>
+  <h1>Contact</h1>
+  <p>Venez essayer nos modèles en boutique, ou commandez directement sur WhatsApp.</p>
+</div></section>
+
+<section class="sec-sm"><div class="wrap contact">
+  <div class="c-wa on-dark rv">
+    <h2>Commander en<br><em>3 étapes</em></h2>
+    <ol>
+      <li>Choisissez votre modèle et votre pointure</li>
+      <li>Envoyez votre commande sur WhatsApp</li>
+      <li>Payez à la livraison, chez vous</li>
+    </ol>
+    <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener"></a>
+    <a class="btn btn-line" href="boutique.html">Voir la boutique</a>
+  </div>
+  <div class="c-card rv" style="--d:.08s" id="infos"></div>
+</div></section>
+
+<!-- AVIS : à remplacer par de vrais avis clients -->
+<section class="sec-sm" style="padding-bottom:84px"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Avis clients</div><h2>Ils nous font confiance</h2></div></div>
+  <div class="reviews">
+    <div class="review rv"><div class="stars">★★★★★</div><p>« Commande passée le matin, reçue l'après-midi. Exactement comme sur les photos. »</p><b>Client — Exemple 1</b></div>
+    <div class="review rv" style="--d:.06s"><div class="stars">★★★★★</div><p>« J'ai échangé ma pointure sans aucun souci. Service très sérieux. »</p><b>Cliente — Exemple 2</b></div>
+    <div class="review rv" style="--d:.12s"><div class="stars">★★★★☆</div><p>« Large choix de marques, bon contact sur WhatsApp. Je recommande. »</p><b>Client — Exemple 3</b></div>
+  </div>
+</div></section>
+
+<script src="produits.js"></script>
+<script src="commun.js"></script>
+<script>
+const ic = d => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+$("#waBtn").href = WA_HELLO;
+$("#waBtn").innerHTML = `${WA_ICON} Écrire sur WhatsApp`;
+$("#infos").innerHTML = `
+  <div class="c-row">${ic('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')}<p><small>Adresse</small>${ADRESSE}</p></div>
+  <div class="c-row">${ic('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>')}<p><small>Téléphone / WhatsApp</small><a href="${WA_HELLO}" target="_blank" rel="noopener">${PHONE}</a></p></div>
+  <div class="c-row">${ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>')}<p><small>Horaires</small>${HORAIRES}</p></div>
+  <div class="c-row">${ic('<path d="M9 12a4 4 0 1 0 4 4V2a5 5 0 0 0 5 5"/>')}<p><small>TikTok</small><a href="https://www.tiktok.com/@${TIKTOK}" target="_blank" rel="noopener">@${TIKTOK}</a></p></div>
+  <div class="c-row">${ic('<path d="M12 3c3 0 5 2.2 5 5v2.5l2 .5-1.5 1.5c.5 1.5 2 2.5 3.5 3-1 .8-2.5 1-3.5 1-.5 1-1.5 1.5-2.5 1.5-1 0-1.8.8-3 .8s-2-.8-3-.8c-1 0-2-.5-2.5-1.5-1 0-2.5-.2-3.5-1 1.5-.5 3-1.5 3.5-3L5 11l2-.5V8c0-2.8 2-5 5-5Z"/>')}<p><small>Snapchat</small><a href="https://www.snapchat.com/add/${SNAPCHAT}" target="_blank" rel="noopener">@${SNAPCHAT}</a></p></div>`;
+watch();
+</script>
+</body>
+</html>

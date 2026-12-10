@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modèle — ONE OFF SNEAKER</title>
+<link rel="icon" type="image/png" href="images/boutique/logo-one-off.png">
+<meta name="theme-color" content="#121110">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="produit">
+
+<!-- La fiche se remplit avec le modèle demandé : produit.html?id=12 -->
+<main class="wrap" id="main">
+  <div class="crumbs light" style="padding-top:24px" id="crumbs"></div>
+  <div class="pdp">
+    <div class="gallery">
+      <div class="g-main" id="gMain"><img id="mainImg" alt=""></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="info">
+      <div id="pLogo"></div>
+      <h1 id="pName"></h1>
+      <div class="color" id="pColor"></div>
+      <div class="price" id="pPrice"></div>
+      <div class="label">Pointure <span id="sizeTxt">Choisissez votre pointure</span></div>
+      <div class="sizes" id="sizes"></div>
+      <div class="buy">
+        <button class="btn btn-dark btn-block" id="add">Ajouter au panier</button>
+        <button class="btn btn-wa btn-block" id="wa"></button>
+      </div>
+      <ul class="assur">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1z"/><path d="M14 9h4.5L22 12.5V16h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span><b>Livraison rapide</b><small>24 h en ville, 48 à 72 h dans le pays</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/></svg><span><b>Paiement à la livraison</b><small>Espèces ou Mobile Money</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span><b>Échange sous 7 jours</b><small>Si la pointure ne va pas</small></span></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<section class="sec-sm" id="similar" style="padding-top:0;padding-bottom:84px"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">À découvrir</div><h2 id="simTitle">Vous aimerez aussi</h2></div><a class="link" id="simLink" href="boutique.html">Tout voir</a></div>
+  <div class="grid four" id="simGrid"></div>
+</div></section>
+
+<script src="produits.js"></script>
+<script src="commun.js"></script>
+<script>
+const p = byId(+new URLSearchParams(location.search).get("id"));
+let size = null;
+
+if(!p){
+  $("#main").innerHTML = `<div class="notfound"><h1>Modèle introuvable</h1><p class="muted" style="margin-bottom:24px">Ce modèle n'existe plus ou le lien est incomplet.</p><a class="btn btn-dark" href="boutique.html">Voir la boutique</a></div>`;
+  $("#similar").remove();
+} else {
+  document.title = `${title(p)} ${p.color} — ONE OFF SNEAKER`;
+  $("#crumbs").innerHTML = `<a href="index.html">Accueil</a> / <a href="boutique.html">Boutique</a> / <a href="boutique.html?marque=${encodeURIComponent(p.brand)}">${p.brand}</a> / ${p.model}`;
+
+  /* galerie */
+  const gm = $("#gMain");
+  gm.classList.toggle("contain", p.fit==="contain");
+  if(p.bg) gm.style.background = p.bg;
+  $("#mainImg").src = p.images[0]; $("#mainImg").alt = `${title(p)} ${p.color}`;
+  const thumbs = p.images.map((src,i)=>`<button class="${i||p.spin?"":"on"}" data-src="${src}" aria-label="Photo ${i+1}"><img src="${src}" alt=""></button>`).join("");
+  $("#thumbs").innerHTML = p.spin ? `<button class="t360 on" data-spin="1">360°</button>${thumbs}` : (p.images.length>1 ? thumbs : "");
+  const showSpin = ()=>{ removeSpin(); makeSpin(gm.appendChild(document.createElement("div")), p.spin); };
+  const removeSpin = ()=>gm.querySelector(".spin")?.parentElement.remove();
+  if(p.spin) showSpin();
+  $("#thumbs").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    $$("#thumbs button").forEach(x=>x.classList.toggle("on", x===b));
+    if(b.dataset.spin) return showSpin();
+    removeSpin(); $("#mainImg").src = b.dataset.src;
+  });
+
+  /* infos */
+  $("#pLogo").innerHTML = BRAND_LOGOS[p.brand] ? `<img class="logo" src="${BRAND_LOGOS[p.brand]}" alt="${p.brand}">` : `<span class="b">${p.brand}</span>`;
+  $("#pName").textContent = p.model;
+  $("#pColor").textContent = p.color ? `Coloris : ${p.color}` : "";
+  $("#pPrice").className = "price" + (p.price?"":" ask");
+  $("#pPrice").innerHTML = priceHTML(p);
+  $("#wa").innerHTML = `${WA_ICON} Commander sur WhatsApp`;
+
+  /* pointures */
+  $("#sizes").innerHTML = p.sizes.map(s=>`<button class="size" data-size="${s}">${s}</button>`).join("");
+  $("#sizes").addEventListener("click", e=>{
+    const b = e.target.closest(".size"); if(!b) return;
+    size = +b.dataset.size;
+    $$(".size").forEach(x=>x.classList.toggle("sel", x===b));
+    $("#sizeTxt").textContent = `Pointure ${size}`;
+  });
+  const needSize = ()=>{
+    if(size) return false;
+    toast("Choisissez d'abord votre pointure 👟");
+    const s=$("#sizes"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake");
+    return true;
+  };
+  $("#add").onclick = ()=>{ if(!needSize()) addToCart(p.id, size); };
+  $("#wa").onclick = ()=>{ if(!needSize()) sendWhatsApp([{id:p.id,size,qty:1}]); };
+
+  /* modèles proches : même marque d'abord, puis même catégorie */
+  const others = PRODUCTS.filter(x=>x.id!==p.id);
+  const sim = [...others.filter(x=>x.brand===p.brand && p.brand!=="Autres"), ...others.filter(x=>x.brand!==p.brand && x.cat===p.cat)].slice(0,4);
+  $("#simGrid").innerHTML = sim.map(card).join("");
+  if(p.brand!=="Autres"){ $("#simLink").href = `boutique.html?marque=${encodeURIComponent(p.brand)}`; $("#simLink").innerHTML = `Tout ${p.brand} ${ARROW}`; }
+  else $("#simLink").innerHTML = `Toute la boutique ${ARROW}`;
+  watch();
+}
+</script>
+</body>
+</html>
