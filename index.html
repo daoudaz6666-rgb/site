@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PIED ROYAL — Boutique de chaussures</title>
-<meta name="description" content="PIED ROYAL : sneakers, running, mocassins, sandales et boots des plus grandes marques. Livraison rapide, paiement à la livraison.">
+<title>ONE OFF SNEAKER — Boutique de sneakers</title>
+<link rel="icon" type="image/png" href="images/boutique/logo-one-off.png">
+<meta name="description" content="ONE OFF SNEAKER : sneakers, running, mocassins, sandales et boots des plus grandes marques. Livraison rapide, paiement à la livraison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -242,7 +243,7 @@
 <body>
 
 <nav class="nav" id="nav">
-  <a href="#" class="brand">👟 PIED<span>ROYAL</span></a>
+  <a href="#" class="brand"><img src="images/boutique/logo-one-off.png" alt="Logo ONE OFF SNEAKER" style="height:42px;width:auto">ONE OFF<span>SNEAKER</span></a>
   <ul id="menu">
     <li><a href="#boutique">Boutique</a></li>
     <li><a href="#marques">Marques</a></li>
@@ -338,13 +339,13 @@
       <div><span class="i">📍</span><p><small>Adresse</small>Votre adresse ici, Ville</p></div>
       <div><span class="i">📞</span><p><small>Téléphone</small><span id="phoneTxt"></span></p></div>
       <div><span class="i">🕘</span><p><small>Horaires</small>Lun – Sam : 8 h – 20 h</p></div>
-      <div><span class="i">📱</span><p><small>Réseaux</small>Facebook · Instagram · TikTok</p></div>
+      <div><span class="i">📱</span><p><small>Réseaux</small><a href="https://www.tiktok.com/@oneoffsneakers_1" target="_blank" rel="noopener">TikTok : @oneoffsneakers_1</a><br><a href="https://www.snapchat.com/add/justinbembamba" target="_blank" rel="noopener">Snapchat : @justinbembamba</a></p></div>
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
-  <span>© <span id="year"></span> PIED ROYAL — Tous droits réservés</span>
+  <span>© <span id="year"></span> ONE OFF SNEAKER — Tous droits réservés</span>
   <span>Livraison partout dans le pays</span>
 </footer>
 
@@ -385,8 +386,8 @@
 /* =========================================================
    À PERSONNALISER
    ========================================================= */
-const WHATSAPP = "22600000000";   // votre numéro WhatsApp, indicatif sans "+"
-const SHOP = "PIED ROYAL";
+const WHATSAPP = "22665350291";   // votre numéro WhatsApp, indicatif sans "+"
+const SHOP = "ONE OFF SNEAKER";
 const PAGE = 24;                  // nombre de modèles affichés avant "Voir plus"
 const CATS = ["Tous","Sneakers","Running","Mocassins","Sandales","Boots","Talons"];
 
@@ -609,8 +610,8 @@ $("#mWa").onclick = ()=>{
 };
 
 /* ---------- PANIER ---------- */
-let cart = JSON.parse(localStorage.getItem("cart-pied-royal")||"[]").filter(l=>PRODUCTS.some(p=>p.id===l.id));
-const save = ()=>localStorage.setItem("cart-pied-royal", JSON.stringify(cart));
+let cart = JSON.parse(localStorage.getItem("cart-one-off")||"[]").filter(l=>PRODUCTS.some(p=>p.id===l.id));
+const save = ()=>localStorage.setItem("cart-one-off", JSON.stringify(cart));
 const byId = id => PRODUCTS.find(p=>p.id===id);
 function addToCart(id,s){
   const line = cart.find(l=>l.id===id && l.size===s);
